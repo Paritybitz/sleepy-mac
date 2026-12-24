@@ -1,0 +1,17 @@
+SLEEPY MAC: HOW TO INSTALL
+
+1. Drag "Sleepy Mac" onto the "Applications" folder in this window.
+2. Open your Applications folder and double-click "Sleepy Mac".
+   The first time, your Mac says it could not verify the app. Click "Done".
+3. Open System Settings > Privacy & Security, scroll down, and click "Open Anyway".
+   You do this once.
+
+The creature now sits at the bottom right of your desktop.
+
+   Click it:        it wakes up and your Mac stays awake.
+   Click it again:  it falls asleep and your Mac can sleep as normal.
+   Drag it:         it moves.
+   Right-click it:  Start at Login, or Quit.
+
+To remove it: right-click it, turn off Start at Login, choose Quit, then drag
+"Sleepy Mac" from Applications to the Trash.
