@@ -1,15 +1,15 @@
 # Sleepy Mac
 
-A little MacBook that lives on your desktop. Click it to keep your Mac awake. No Terminal.
+A little MacBook that lives in your menu bar. Click it to keep your Mac awake. No Terminal.
 
 ## [⬇ Download for Mac](https://github.com/Paritybitz/sleepy-mac/raw/main/Sleepy-Mac.dmg)
 
-<img src="widget.webp" width="560" alt="Left: the MacBook asleep on a couch. Right: the MacBook running with a coffee.">
+<img src="widget.webp" width="560" alt="Left: the pixel MacBook asleep. Right: the pixel MacBook running with a coffee.">
 
-- **Asleep on the couch:** your Mac can sleep as normal.
+- **Asleep:** your Mac can sleep as normal.
 - **Running with coffee:** your Mac and its screen stay awake.
 
-Click to switch. Drag to move. Right-click for Start at Login or Quit.
+Click to switch. Right-click for Start at Login or Quit.
 
 ## Install
 1. Open the download and drag **Sleepy Mac** into **Applications**.
