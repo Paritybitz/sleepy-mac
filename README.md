@@ -1,13 +1,11 @@
-# Sleepy Mac
+<img src="widget.webp" width="640" alt="Sleepy Mac. Left: the pixel MacBook at nap time. Right: the pixel MacBook wide awake, running with a coffee.">
 
-A little MacBook that lives in your menu bar. Click it to keep your Mac awake. No Terminal.
+A tiny pixel MacBook that lives in your menu bar. Click it, and your Mac stays awake.
 
-## [⬇ Download for Mac](https://github.com/Paritybitz/sleepy-mac/raw/main/Sleepy-Mac.dmg)
+### [Download for Mac ↓](https://github.com/Paritybitz/sleepy-mac/raw/main/Sleepy-Mac.dmg)
 
-<img src="widget.webp" width="560" alt="Left: the pixel MacBook asleep. Right: the pixel MacBook running with a coffee.">
-
-- **Asleep:** your Mac can sleep as normal.
-- **Running with coffee:** your Mac and its screen stay awake, even with the lid closed.
+- **Nap time:** your Mac can sleep as normal.
+- **Wide awake, with coffee:** your Mac and its screen stay up, even with the lid closed.
 
 Click to switch. Right-click for Start at Login or Quit.
 
