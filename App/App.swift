@@ -2,34 +2,48 @@
 import AppKit
 import ServiceManagement
 
-/// Runs the same command you would type: caffeinate -dims.
-/// "-w" ends it if this app quits or crashes, so the Mac is never left awake by accident.
+/// Two processes keep the Mac awake: caffeinate -dims, the command you would type, and Lid.hold() for a closed lid.
+/// Both end if this app quits or crashes, so the Mac is never left awake by accident.
 final class Caffeine {
-    private var process: Process?
+    private var caffeinate: Process?, lid: Process?
+    private var pipe: Pipe?                      // the lid process lets go when this closes
     var onUnexpectedEnd: () -> Void = {}
-    var isOn: Bool { process?.isRunning ?? false }
+    var isOn: Bool { caffeinate?.isRunning ?? false }
 
     func start() -> Bool {
         if isOn { return true }
-        let p = Process()
-        p.executableURL = URL(fileURLWithPath: "/usr/bin/caffeinate")
-        p.arguments = ["-dims", "-w", String(ProcessInfo.processInfo.processIdentifier)]
-        p.terminationHandler = { [weak self] ended in
-            DispatchQueue.main.async {
-                guard let self, self.process === ended else { return }
-                self.process = nil
-                self.onUnexpectedEnd()
-            }
-        }
-        do { try p.run() } catch { return false }
-        process = p
+        let p = Pipe()
+        guard let me = Bundle.main.executablePath, let l = launch(me, ["--lid"], input: p) else { return false }
+        lid = l; pipe = p
+        caffeinate = launch("/usr/bin/caffeinate", ["-dims", "-w", String(ProcessInfo.processInfo.processIdentifier)])
+        if caffeinate == nil { stop(); return false }
         return true
     }
 
     func stop() {
-        let p = process
-        process = nil
-        p?.terminate()
+        let c = caffeinate, l = lid
+        caffeinate = nil; lid = nil
+        c?.terminate()
+        try? pipe?.fileHandleForWriting.close()
+        pipe = nil
+        l?.waitUntilExit()                       // a few milliseconds, so a quick second click cannot overlap
+        Lid.ignore(false)
+    }
+
+    private func launch(_ path: String, _ arguments: [String], input: Pipe? = nil) -> Process? {
+        let p = Process()
+        p.executableURL = URL(fileURLWithPath: path)
+        p.arguments = arguments
+        if let input { p.standardInput = input }
+        p.terminationHandler = { [weak self] ended in
+            DispatchQueue.main.async {
+                guard let self, self.caffeinate === ended || self.lid === ended else { return }
+                self.stop()
+                self.onUnexpectedEnd()
+            }
+        }
+        do { try p.run() } catch { return nil }
+        return p
     }
 }
 
@@ -107,6 +121,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
 @main struct Main {
     static func main() {
+        if CommandLine.arguments.dropFirst().first == "--lid" { Lid.hold() }
+        Lid.ignore(false)                        // in case both processes were killed last time
         let app = NSApplication.shared, delegate = AppDelegate()
         app.setActivationPolicy(.accessory)
         app.delegate = delegate

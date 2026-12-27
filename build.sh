@@ -21,7 +21,7 @@ PIDS=()
 for ARCH in arm64 x86_64; do
   echo "== app ($ARCH)"
   xcrun swiftc $FLAGS -target "$ARCH-apple-macos14.0" -swift-version 5 -module-name SleepyMac \
-    App/*.swift -framework AppKit -framework ServiceManagement -o "$WORK/obj/app-$ARCH" &
+    App/*.swift -framework AppKit -framework IOKit -framework ServiceManagement -o "$WORK/obj/app-$ARCH" &
   PIDS+=($!)
 done
 for P in $PIDS; do wait $P; done

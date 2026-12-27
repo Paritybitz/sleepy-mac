@@ -7,7 +7,7 @@ A little MacBook that lives in your menu bar. Click it to keep your Mac awake. N
 <img src="widget.webp" width="560" alt="Left: the pixel MacBook asleep. Right: the pixel MacBook running with a coffee.">
 
 - **Asleep:** your Mac can sleep as normal.
-- **Running with coffee:** your Mac and its screen stay awake.
+- **Running with coffee:** your Mac and its screen stay awake, even with the lid closed.
 
 Click to switch. Right-click for Start at Login or Quit.
 
@@ -17,8 +17,8 @@ Click to switch. Right-click for Start at Login or Quit.
 
 ## Good to know
 - Needs macOS 14 or newer.
-- It runs the Mac's own `caffeinate -dims` command. Quit the app and it stops.
-- Closing the lid still puts a MacBook to sleep.
+- It runs the Mac's own `caffeinate -dims` command, and tells macOS to ignore the lid. No password needed. Quit the app and it stops.
+- With the lid closed, the screen turns off and the Mac keeps running, on battery too. Do not put it in a bag like that: it can get hot and use up the battery.
 - No account, no internet, no data collected.
 
 ## Build it yourself

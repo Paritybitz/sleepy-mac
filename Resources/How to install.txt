@@ -8,7 +8,7 @@ SLEEPY MAC: HOW TO INSTALL
 
 The creature now sits in the menu bar, at the top right of your screen.
 
-   Click it:        it wakes up and your Mac stays awake.
+   Click it:        it wakes up and your Mac stays awake, also with the lid closed.
    Click it again:  it falls asleep and your Mac can sleep as normal.
    Right-click it:  Start at Login, or Quit.
 
